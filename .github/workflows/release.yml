@@ -1,0 +1,59 @@
+# Push a version tag to release:  git tag v0.2.0 && git push origin v0.2.0
+# Builds and tests, packs the installer and portable zip with Velopack, and publishes a GitHub release.
+# Installed copies of the app find the new release and update themselves.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  VPK_VERSION: 1.2.161 # keep in step with the Velopack package in PedalOverlay.App.csproj
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Version from tag
+        shell: pwsh
+        run: |
+          "VERSION=$('${{ github.ref_name }}'.TrimStart('v'))" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test PedalOverlay.slnx -c Release
+
+      - name: Install Velopack CLI
+        run: dotnet tool install -g vpk --version ${{ env.VPK_VERSION }}
+
+      - name: Download the previous release
+        # Lets vpk build a small delta update from the last version. Fails harmlessly on the first release.
+        continue-on-error: true
+        shell: pwsh
+        run: vpk download github --repoUrl "${{ github.server_url }}/${{ github.repository }}" --token "${{ secrets.GITHUB_TOKEN }}" -o artifacts/releases
+
+      - name: Pack
+        shell: pwsh
+        run: ./scripts/pack.ps1 -Version $env:VERSION
+
+      - name: Publish the GitHub release
+        shell: pwsh
+        run: |
+          $uploadArgs = @(
+            "upload", "github", "-o", "artifacts/releases",
+            "--repoUrl", "${{ github.server_url }}/${{ github.repository }}",
+            "--token", "${{ secrets.GITHUB_TOKEN }}",
+            "--tag", "${{ github.ref_name }}",
+            "--releaseName", "Pedal Overlay $env:VERSION",
+            "--publish"
+          )
+          # A tag like v0.3.0-beta.1 makes a pre-release, which installed copies don't update to.
+          if ($env:VERSION.Contains("-")) { $uploadArgs += "--pre" }
+          vpk @uploadArgs

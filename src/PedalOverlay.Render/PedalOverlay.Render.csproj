@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PedalOverlay.Core\PedalOverlay.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="Svg.Skia" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Wheel pictures; see Assets/Wheels/NOTICE.md for where each comes from. -->
+    <EmbeddedResource Include="Assets\Wheels\*.png" LogicalName="PedalOverlay.Render.Wheels.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,54 @@
+<UserControl x:Class="PedalOverlay.App.Pages.UpdatesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:local="clr-namespace:PedalOverlay.App">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel Style="{StaticResource PageBody}">
+            <TextBlock Style="{StaticResource PageTitle}" Text="Updates"/>
+            <TextBlock Style="{StaticResource PageSubtitle}" Text="New versions come from the project's GitHub releases."/>
+
+            <ui:InfoBar Margin="0,20,0,0" IsClosable="False" Severity="Informational" Title="This copy can't update itself."
+                        Message="It runs from a build folder or with dotnet run. Install Pedal Overlay from the GitHub releases to get updates."
+                        IsOpen="{Binding Updates.CanUpdate, Mode=OneWay, Converter={x:Static local:NotConverter.Instance}}"/>
+
+            <ui:InfoBar Margin="0,20,0,0" IsClosable="False" Severity="Success" Title="{Binding Updates.StatusText}"
+                        Message="It's installed when you exit Pedal Overlay. Restart now to install it right away."
+                        IsOpen="{Binding Updates.IsReady, Mode=OneWay}"/>
+
+            <TextBlock Style="{StaticResource SectionHeader}" Text="Version" Margin="0,24,0,8"/>
+            <ui:CardControl Icon="{ui:SymbolIcon ArrowSync24}">
+                <ui:CardControl.Header>
+                    <local:CardHeader Title="{Binding Updates.CurrentVersion, StringFormat='Pedal Overlay {0}'}" Description="{Binding Updates.StatusText}"/>
+                </ui:CardControl.Header>
+                <StackPanel Orientation="Horizontal">
+                    <ProgressBar Width="140" Height="4" Minimum="0" Maximum="100" Value="{Binding Updates.Progress, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,16,0"
+                                 Visibility="{Binding Updates.IsBusy, Converter={StaticResource BoolToVisibility}}"
+                                 IsIndeterminate="{Binding Updates.State, Converter={x:Static local:EqualsConverter.Instance}, ConverterParameter=Checking}"
+                                 AutomationProperties.Name="Update progress"/>
+                    <ui:Button Content="Check for updates" Click="OnCheck" IsEnabled="{Binding Updates.CanCheck}"
+                               Visibility="{Binding Updates.IsReady, Converter={StaticResource InverseBoolToVisibility}}"/>
+                    <ui:Button Content="Restart and update" Appearance="Primary" Click="OnRestart"
+                               Visibility="{Binding Updates.IsReady, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+            </ui:CardControl>
+            <TextBlock Style="{StaticResource Caption}" Margin="4,6,0,0" TextWrapping="Wrap" Text="{Binding Updates.Error}"
+                       Visibility="{Binding Updates.Error, Converter={StaticResource NotEmptyToVisibility}}"/>
+
+            <TextBlock Style="{StaticResource SectionHeader}" Text="Settings"/>
+            <ui:CardControl Icon="{ui:SymbolIcon ArrowDownload24}" IsEnabled="{Binding Updates.CanUpdate}">
+                <ui:CardControl.Header>
+                    <local:CardHeader Title="Update automatically"
+                                      Description="Checks every few hours and downloads new versions in the background, but not while a game is running. They're installed when you exit the app."/>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch Style="{StaticResource Switch}" IsChecked="{Binding Settings.AutoUpdate}" AutomationProperties.Name="Update automatically"/>
+            </ui:CardControl>
+            <ui:CardControl Icon="{ui:SymbolIcon Document24}" Margin="0,4,0,0">
+                <ui:CardControl.Header>
+                    <local:CardHeader Title="Release notes" Description="What changed in each version"/>
+                </ui:CardControl.Header>
+                <ui:Button Content="Open on GitHub" Icon="{ui:SymbolIcon Open24}" Click="OnReleases"/>
+            </ui:CardControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,219 @@
+<UserControl x:Class="PedalOverlay.App.Pages.PlacementPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:local="clr-namespace:PedalOverlay.App">
+    <UserControl.Resources>
+        <Style x:Key="Field" TargetType="StackPanel">
+            <Setter Property="Margin" Value="0,0,16,0"/>
+        </Style>
+        <Style x:Key="FieldBox" TargetType="ui:NumberBox" BasedOn="{StaticResource {x:Type ui:NumberBox}}">
+            <Setter Property="SmallChange" Value="1"/>
+            <Setter Property="MaxDecimalPlaces" Value="1"/>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel Style="{StaticResource PageBody}">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Placement"/>
+                    <TextBlock Style="{StaticResource PageSubtitle}">
+                        <Run Text="Where the widget sits for the"/> <Run Text="{Binding Selected.Name, Mode=OneWay}"/> <Run Text="profile."/>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <local:KeyCaps x:Name="EditKeys" Margin="0,0,10,0"/>
+                    <ui:Button Appearance="Primary" Icon="{ui:SymbolIcon ArrowMove24}" Content="{Binding EditButtonText}" Click="OnToggleEdit"/>
+                </StackPanel>
+            </Grid>
+
+            <ui:InfoBar Margin="0,20,0,0" IsOpen="True" IsClosable="False" Severity="Informational"
+                        Title="Easiest in the headset"
+                        Message="Turn on edit mode and nudge the widget with the numpad while you sit in the car. It shows an orange frame and the keys until you press the shortcut again. The keys are on the Hotkeys page."/>
+
+            <!-- VR -->
+            <TextBlock Style="{StaticResource SectionHeader}" Text="VR (SteamVR)"/>
+            <ui:CardExpander Icon="{ui:SymbolIcon HeadsetVr24}" IsExpanded="True">
+                <ui:CardExpander.Header>
+                    <local:CardHeader Title="Show in VR" Description="A SteamVR overlay in seated space. Works with PS VR2 and any SteamVR headset.">
+                        <ui:ToggleSwitch Style="{StaticResource Switch}" IsChecked="{Binding Selected.Vr.Enabled}" Margin="0,0,12,0" AutomationProperties.Name="Show in VR"/>
+                    </local:CardHeader>
+                </ui:CardExpander.Header>
+                <StackPanel IsEnabled="{Binding Selected.Vr.Enabled}">
+                    <Border Style="{StaticResource ExpanderRow}" BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Position" VerticalAlignment="Bottom" Margin="0,0,0,7"/>
+                            <StackPanel Grid.Column="1" Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Right"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="cm"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.X, Converter={StaticResource MetersToCm}, Mode=TwoWay}" AutomationProperties.Name="Right, centimeters"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Up"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="cm"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.Y, Converter={StaticResource MetersToCm}, Mode=TwoWay}" AutomationProperties.Name="Up, centimeters"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Style="{StaticResource Field}" Margin="0">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Forward"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="cm"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.Z, Converter={StaticResource MetersToForwardCm}, Mode=TwoWay}" AutomationProperties.Name="Forward, centimeters"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource ExpanderRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Angle" VerticalAlignment="Bottom" Margin="0,0,0,7"/>
+                            <StackPanel Grid.Column="1" Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Tilt"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="°"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.Pitch, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Tilt, degrees"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Turn"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="°"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.Yaw, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Turn, degrees"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Style="{StaticResource Field}" Margin="0">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Roll"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="°"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Value="{Binding Selected.Vr.Roll, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Roll, degrees"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource ExpanderRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="2*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Look" VerticalAlignment="Bottom" Margin="0,0,0,7"/>
+                            <StackPanel Grid.Column="1" Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Width"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="cm"/>
+                                    <ui:NumberBox Style="{StaticResource FieldBox}" Minimum="5" Maximum="300" Value="{Binding Selected.Vr.WidthMeters, Converter={StaticResource MetersToCm}, Mode=TwoWay}" AutomationProperties.Name="Width, centimeters"/>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="Opacity"/>
+                                <DockPanel Height="32">
+                                    <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                               Text="{Binding Selected.Vr.Opacity, StringFormat={}{0:P0}}"/>
+                                    <Slider Minimum="0.05" Maximum="1" VerticalAlignment="Center" Value="{Binding Selected.Vr.Opacity}" AutomationProperties.Name="VR opacity"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource ExpanderRow}">
+                        <local:CardHeader Description="Relative to where your head was at the last SteamVR recenter. Recenter in the car, then fine-tune in edit mode.">
+                            <ui:Button Content="Reset position" Icon="{ui:SymbolIcon ArrowReset24}" Click="OnResetVr"/>
+                        </local:CardHeader>
+                    </Border>
+                </StackPanel>
+            </ui:CardExpander>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Power24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Start with SteamVR"/>
+                            <Border Style="{StaticResource Pill}"><TextBlock Style="{StaticResource PillText}" Text="All profiles"/></Border>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="Pedal Overlay starts when SteamVR does. If SteamVR isn't running now, this applies the next time it connects."/>
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch Style="{StaticResource Switch}" IsChecked="{Binding Settings.StartWithSteamVr}" Click="OnAutoLaunchChanged"
+                                 AutomationProperties.Name="Start with SteamVR"/>
+            </ui:CardControl>
+
+            <!-- Desktop -->
+            <TextBlock Style="{StaticResource SectionHeader}" Text="Desktop"/>
+            <ui:CardExpander Icon="{ui:SymbolIcon Desktop24}" IsExpanded="True">
+                <ui:CardExpander.Header>
+                    <local:CardHeader Title="Show on desktop" Description="A click-through window on top of the game. Drag it in edit mode.">
+                        <ui:ToggleSwitch Style="{StaticResource Switch}" IsChecked="{Binding Selected.Desktop.Enabled}" Margin="0,0,12,0" AutomationProperties.Name="Show on desktop"/>
+                    </local:CardHeader>
+                </ui:CardExpander.Header>
+                <Border Style="{StaticResource ExpanderRow}" BorderThickness="0" IsEnabled="{Binding Selected.Desktop.Enabled}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Position" VerticalAlignment="Bottom" Margin="0,0,0,7"/>
+                        <StackPanel Grid.Column="1" Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Left"/>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="px"/>
+                                <ui:NumberBox Style="{StaticResource FieldBox}" SmallChange="10" MaxDecimalPlaces="0" Value="{Binding Selected.Desktop.X, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Left, pixels"/>
+                            </DockPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Top"/>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="px"/>
+                                <ui:NumberBox Style="{StaticResource FieldBox}" SmallChange="10" MaxDecimalPlaces="0" Value="{Binding Selected.Desktop.Y, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Top, pixels"/>
+                            </DockPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Style="{StaticResource Field}" Margin="0">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="Scale"/>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Unit}" Text="×"/>
+                                <ui:NumberBox Style="{StaticResource FieldBox}" Minimum="0.25" Maximum="4" SmallChange="0.05" MaxDecimalPlaces="2" Value="{Binding Selected.Desktop.Scale, Converter={StaticResource Number}, Mode=TwoWay}" AutomationProperties.Name="Scale"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </ui:CardExpander>
+
+            <ui:InfoBar Margin="0,0,0,4" IsOpen="True" IsClosable="False" Severity="Warning"
+                        Title="Not over exclusive fullscreen."
+                        Message="Run the game borderless or windowed to see the desktop widget."/>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Eye24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Keep the desktop window while in VR"/>
+                            <Border Style="{StaticResource Pill}"><TextBlock Style="{StaticResource PillText}" Text="All profiles"/></Border>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="Useful when streaming or recording the mirror view"/>
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch Style="{StaticResource Switch}" IsChecked="{Binding Settings.DesktopOverlayInVr}" AutomationProperties.Name="Keep the desktop window while in VR"/>
+            </ui:CardControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PedalOverlay.Core\PedalOverlay.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="3.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Valve OpenVR runtime loader (BSD-3-Clause, see third_party/openvr/LICENSE) -->
+    <None Include="..\..\third_party\openvr\openvr_api.dll" Link="openvr_api.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

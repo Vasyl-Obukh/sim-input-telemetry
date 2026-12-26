@@ -1,0 +1,84 @@
+<ui:FluentWindow x:Class="PedalOverlay.App.SettingsWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:local="clr-namespace:PedalOverlay.App"
+                 xmlns:pages="clr-namespace:PedalOverlay.App.Pages"
+                 Title="Pedal Overlay" Width="1120" Height="840" MinWidth="780" MinHeight="560"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Title="Pedal Overlay" x:Name="AppTitleBar">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon x:Name="TitleIcon" Width="16" Height="16"/>
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ui:NavigationView x:Name="Nav" Grid.Row="1"
+                           PaneDisplayMode="Left"
+                           IsBackButtonVisible="Collapsed"
+                           IsPaneToggleVisible="False"
+                           OpenPaneLength="280"
+                           Transition="FadeIn"
+                           FrameMargin="0"
+                           IsTopSeparatorVisible="False"
+                           IsFooterSeparatorVisible="False">
+            <ui:NavigationView.Resources>
+                <Style TargetType="ui:NavigationViewItemHeader" BasedOn="{StaticResource {x:Type ui:NavigationViewItemHeader}}">
+                    <Setter Property="Margin" Value="4,10,0,2"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </Style>
+            </ui:NavigationView.Resources>
+            <ui:NavigationView.PaneHeader>
+                <StackPanel Margin="4,0,4,12">
+                    <TextBlock Text="Profile" Style="{StaticResource FieldLabel}" Margin="4,0,0,6"/>
+                    <ComboBox x:Name="ProfilePicker" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch" AutomationProperties.Name="Profile to edit">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,2">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"
+                                               Text="{Binding Converter={x:Static local:ProfileSubtitleConverter.Instance}}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+            </ui:NavigationView.PaneHeader>
+
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItemHeader Text="This profile"/>
+                <ui:NavigationViewItem Content="Widget" Icon="{ui:SymbolIcon DataLine24}" TargetPageType="{x:Type pages:WidgetPage}"/>
+                <ui:NavigationViewItem Content="Placement" Icon="{ui:SymbolIcon ArrowMove24}" TargetPageType="{x:Type pages:PlacementPage}"/>
+                <ui:NavigationViewItem Content="Games &amp; profile" Icon="{ui:SymbolIcon Games24}" TargetPageType="{x:Type pages:GamesPage}"/>
+                <ui:NavigationViewItemHeader Text="App"/>
+                <ui:NavigationViewItem Content="Devices" Icon="{ui:SymbolIcon PlugConnected24}" TargetPageType="{x:Type pages:DevicesPage}"/>
+                <ui:NavigationViewItem Content="Hotkeys" Icon="{ui:SymbolIcon Keyboard24}" TargetPageType="{x:Type pages:HotkeysPage}"/>
+                <ui:NavigationViewItem Content="Updates" Icon="{ui:SymbolIcon ArrowSync24}" TargetPageType="{x:Type pages:UpdatesPage}"/>
+            </ui:NavigationView.MenuItems>
+
+            <ui:NavigationView.PaneFooter>
+                <Border Margin="4,8,4,12" Padding="14,12" CornerRadius="8"
+                        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <local:StatusLine Text="{Binding GameStatus}" Note="{Binding GameNote}" IsOn="{Binding GameLive}"/>
+                        <local:StatusLine Text="{Binding VrStatus}" IsOn="{Binding VrOn}" Margin="0,8,0,0"/>
+                        <local:StatusLine Text="{Binding DesktopStatus}" IsOn="{Binding DesktopOn}" Margin="0,8,0,0"/>
+                        <local:StatusLine Text="{Binding HotkeyFailures, StringFormat='Hotkeys unavailable: {0}'}" IsWarning="True" Margin="0,8,0,0"
+                                          Visibility="{Binding HasHotkeyFailures, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                </Border>
+            </ui:NavigationView.PaneFooter>
+        </ui:NavigationView>
+    </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>PedalOverlay</AssemblyName>
+    <RootNamespace>PedalOverlay.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Generated from AppIcon by tools/app-icon; used for the exe, the installer and shortcuts. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Program.Main runs Velopack's startup hooks before WPF starts. -->
+    <StartupObject>PedalOverlay.App.Program</StartupObject>
+    <!-- WPF reads DPI awareness from the manifest; this WinForms warning does not apply. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms is only used for the tray icon; keep its types out of the global namespace to avoid clashes with WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship the licenses next to the exe. -->
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\third_party\openvr\LICENSE" Link="licenses\openvr-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RepositoryUrl" Value="$(RepositoryUrl)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PedalOverlay.Core\PedalOverlay.Core.csproj" />
+    <ProjectReference Include="..\PedalOverlay.Telemetry\PedalOverlay.Telemetry.csproj" />
+    <ProjectReference Include="..\PedalOverlay.Render\PedalOverlay.Render.csproj" />
+    <ProjectReference Include="..\PedalOverlay.VR\PedalOverlay.VR.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+</Project>

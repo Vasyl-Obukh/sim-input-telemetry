@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Writes src/PedalOverlay.App/app.ico from AppIcon.Render, so the exe, installer and shortcuts share the tray icon's look. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PedalOverlay.App\PedalOverlay.App.csproj" />
+  </ItemGroup>
+
+</Project>

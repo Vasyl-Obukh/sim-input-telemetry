@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PedalOverlay.App/PedalOverlay.App.csproj" />
+    <Project Path="src/PedalOverlay.Core/PedalOverlay.Core.csproj" />
+    <Project Path="src/PedalOverlay.Render/PedalOverlay.Render.csproj" />
+    <Project Path="src/PedalOverlay.Telemetry/PedalOverlay.Telemetry.csproj" />
+    <Project Path="src/PedalOverlay.VR/PedalOverlay.VR.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PedalOverlay.Tests/PedalOverlay.Tests.csproj" />
+  </Folder>
+</Solution>
